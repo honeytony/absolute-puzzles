@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Собери изображение с помощью абсолютного позиционирования в CSS.">
+  <title>Пазл на CSS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="levels.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <div class="sidebar">
+      <nav class="level-nav" aria-label="Уровни">
+        <button id="previous-level" class="button secondary" type="button" aria-label="Предыдущий уровень">‹</button>
+        <span id="level-number" aria-live="polite"></span>
+        <button id="next-level" class="button secondary" type="button" aria-label="Следующий уровень">›</button>
+      </nav>
+      <p class="intro">Выбери фрагмент под полем и поставь его на место с помощью <code>position: absolute</code>. Отступы <code>top</code> и <code>bottom</code> задают положение по вертикали, <code>left</code> и <code>right</code> — по горизонтали.</p>
+      <p id="upload-status" role="status" hidden></p>
+      <section class="editor-panel" aria-label="Редактор CSS">
+          <label id="task" for="code"></label>
+          <div class="code-box">
+            <div aria-hidden="true"><span class="selector">.piece</span> {</div>
+            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" rows="5" aria-describedby="task"></textarea>
+            <div aria-hidden="true">}</div>
+          </div>
+          <div class="actions">
+            <div class="text-actions">
+              <button id="reset" class="plain">Сбросить фрагмент</button>
+              <button id="hint" class="plain">Подсказка</button>
+            </div>
+          </div>
+          <p id="feedback" role="status"></p>
+      </section>
+      <figure class="reference">
+        <img id="reference" alt="Оригинал изображения для сборки">
+        <figcaption>Оригинал</figcaption>
+      </figure>
+    </div>
+    <div class="play-area">
+      <section class="board-panel" aria-label="Игровое поле">
+        <div class="board-meta" id="size"></div>
+        <div class="board-body">
+          <div class="stage">
+            <div id="ruler-x" class="ruler ruler-x" aria-hidden="true"></div>
+            <div id="ruler-y" class="ruler ruler-y" aria-hidden="true"></div>
+            <div id="board" aria-label="Поле для сборки пазла"></div>
+          </div>
+        </div>
+        <footer class="board-footer">
+          <label for="progress">Собрано <strong id="score"></strong></label>
+          <progress id="progress" value="0" max="4"></progress>
+        </footer>
+      </section>
+      <section class="panel tray-panel" aria-labelledby="tray-heading">
+        <header class="panel-head">
+          <h2 id="tray-heading">Фрагменты <span class="tag" id="count"></span></h2>
+          <div class="upload-control">
+            <button id="upload" class="button secondary" type="button">Своя картинка</button>
+            <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+        </header>
+        <div class="tray-body">
+          <div id="tray" class="tray" aria-label="Лоток с фрагментами"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="finish" aria-labelledby="finish-title">
+    <h2 id="finish-title">Пазл собран!</h2>
+    <img id="result" alt="Собранная картинка">
+    <div class="actions">
+      <button id="continue" class="button primary">Следующий уровень</button>
+      <button id="replay" class="button primary">Сыграть ещё раз</button>
+      <button id="new-image" class="button secondary">Загрузить новую картинку</button>
+    </div>
+  </dialog>
+</body>
+</html>
